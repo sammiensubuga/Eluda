@@ -70,7 +70,7 @@ export function OnboardingForm() {
       <section className="mt-8 space-y-5" aria-label="Confirm your age">
         <h2 ref={ageConfirmationHeading} className="text-xl font-semibold tracking-tight" tabIndex={-1}>Confirm your age</h2>
         <p className="text-sm leading-6 text-[#6f5b6d]">You are <strong>{state.age}</strong>. Is that right?</p>
-        <p className="text-sm text-[#806e7e]">Your date of birth can’t be changed after this.</p>
+        <p className="text-sm text-[#6B5A69]">Your date of birth can’t be changed after this.</p>
         <form action={formAction} className="space-y-4" noValidate>
           <input name="gender" type="hidden" value={values.gender ?? ""} />
           <input name="dateOfBirth" type="hidden" value={values.dateOfBirth ?? ""} />
@@ -122,7 +122,7 @@ export function OnboardingForm() {
           ))}
         </div>
         <FieldError id="onboarding-gender-error" message={fieldError("gender")} />
-        <p className="mt-1.5 text-xs text-[#806e7e]">You can’t change this later.</p>
+        <p className="mt-1.5 text-sm text-[#6B5A69]">You can’t change this later.</p>
       </fieldset>
 
       <div>
@@ -149,7 +149,7 @@ export function OnboardingForm() {
           autoComplete="nickname"
           aria-describedby={fieldError("displayName") ? "onboarding-display-name-error" : "onboarding-display-name-hint"}
           aria-invalid={Boolean(fieldError("displayName"))}
-          className={`mt-2 min-h-12 w-full rounded-xl border bg-white px-4 text-base text-[#28142b] outline-none transition placeholder:text-[#9a8998] focus:ring-4 focus:ring-[#b87aa5]/20 ${fieldError("displayName") ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
+          className={`mt-2 min-h-12 w-full rounded-xl border bg-white px-4 text-base text-[#28142b] outline-none transition placeholder:text-[#6B5A69] focus:ring-4 focus:ring-[#b87aa5]/20 ${fieldError("displayName") ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
           id="onboarding-display-name"
           name="displayName"
           onChange={(event) => updateField("displayName", event.currentTarget.value)}
@@ -157,7 +157,7 @@ export function OnboardingForm() {
           value={values.displayName ?? ""}
         />
         <FieldError id="onboarding-display-name-error" message={fieldError("displayName")} />
-        <p id="onboarding-display-name-hint" className="mt-1.5 text-xs text-[#806e7e]">2 to 30 characters. Letters, spaces, hyphens and apostrophes.</p>
+        <p id="onboarding-display-name-hint" className="mt-1.5 text-sm text-[#6B5A69]">2 to 30 characters. Letters, spaces, hyphens and apostrophes.</p>
       </div>
 
       <fieldset aria-describedby={fieldError("intent") ? "onboarding-intent-error" : undefined} className="min-w-0">
@@ -183,7 +183,7 @@ export function OnboardingForm() {
           ))}
         </div>
         <FieldError id="onboarding-intent-error" message={fieldError("intent")} />
-        <p className="mt-1.5 text-xs text-[#806e7e]">You can change this any time.</p>
+        <p className="mt-1.5 text-sm text-[#6B5A69]">You can change this any time.</p>
       </fieldset>
 
       {formError && <p className="text-sm leading-5 text-[#b42318]" role="alert">{formError}</p>}

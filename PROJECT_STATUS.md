@@ -44,8 +44,9 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 - BLD-018: age confirmation before account creation and a signed-in profile page for name, age, intent and women's availability are implemented and unit-tested (6 files, 162 tests); the owner's preview check is pending.
 - BLD-019: profile photo processing, private owner-only upload/display/delete/main selection and upload rate limiting are implemented. Merged in PR #24 (merge commit `807c3ef`) on 2026-11-23. The owner ran the preview upload test; the Brain then read the database and Vercel read-only: 3 photo rows and 3 stored objects with none unmatched in either direction, all image/jpeg, positions 0 to 2, no Vercel runtime errors in the previous 24 hours, so sharp ran on Vercel. Removal of location data is proven by unit tests with fixtures, not by inspecting a stored photo. The rate-limit migration was applied by the owner on 2026-11-23 and verified by the Brain.
 - BLD-020: profile publish/unpublish actions, minimum-photo enforcement, the pure photo visibility rule, viewer photo URL service, and account-deletion photo helper are implemented; 207 tests across 8 files pass. The visibility function and deletion helper are not wired to a feature, no component rendering tests are available, and the owner's preview check is pending.
-- BLD-021: profile screen redesign, photo options sheet and approved palette helpers are implemented and unit-tested; BLD-021b contains the final muted-colour and text-size fixes; the owner's preview check is pending.
-- Next task: BLD-022 (icons from logo A and homepage fixes), then the core path: entitlement model, message lock with bypass tests, realtime signals, NylonPay payments.
+- BLD-021: profile screen redesign, photo options sheet and approved palette helpers are merged in PR #26 (merge commit `5fe7659`); the owner preview check passed.
+- BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are implemented; lint, typecheck, client-env, 219 tests and build passed; the owner's preview check is pending.
+- Next task: the core path (entitlement model, message lock with bypass tests, realtime signals, NylonPay payments).
 
 ## Launch blockers (not blocking the MVP build)
 1. Verification for women before they can message men (method and provider open). The main abuse risk is fake-female accounts messaging men to drive paid unlocks; gender immutability does not address it.
@@ -96,7 +97,7 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-BLD-022 (icons from logo A and homepage fixes), then the core path: entitlement model, message lock with bypass tests, realtime signals, NylonPay payments.
+The core path (entitlement model, message lock with bypass tests, realtime signals, NylonPay payments).
 
 ## Update rules
 For every status update, distinguish:

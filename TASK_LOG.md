@@ -480,20 +480,40 @@ This file records implementation work and its evidence. Keep entries concise and
 
 ## BLD-021 — Profile screen redesign and approved palette
 - **Date:** 2026-11-24
-- **Status:** In progress until checks pass, the owner's preview check passes and the branch is merged.
+- **Status:** Merged in PR #26 (merge commit 5fe7659) on 2026-12-09; owner preview check passed.
 - **Scope:** Redesign the profile screen, photo options sheet and accessible photo controls; combine profile edits into one save action; record the approved palette, typography and contrast rules.
 - **Files changed:** `PRODUCT_BRIEF.md`, `PROJECT_STATUS.md`, `TASK_LOG.md`, `app/globals.css`, `app/layout.tsx`, `app/profile/page.tsx`, `app/profile/profile-forms.tsx`, `app/profile/photo-manager.tsx`, `app/profile/publish-panel.tsx`, `app/profile/photo-options-sheet.tsx`, `app/profile/profile-copy.ts`, `docs/DECISION_LOG.md`, `docs/UI_UX_SPEC.md`, `tests/profile-ui.test.ts`.
 - **Tests:** `npm run lint` passed with 6 warnings (2 `aria-invalid` warnings on radio inputs in `app/profile/profile-forms.tsx`; 4 existing unused-argument warnings in `lib/profile/publish-actions.ts`); `npm run typecheck` passed; `npm run check:client-env` passed; `npm test` passed (9 files, 212 tests); `npm run build` passed and emitted the route table below; `git diff --check` passed. No `routes:list` script exists in `package.json`.
 - **Built routes:** `/`, `/_not-found`, `/api/profile/photos`, `/auth/confirm`, `/discover`, `/forgot-password`, `/onboarding`, `/profile`, `/reset-password`, `/sign-in`, `/sign-up`.
 - **Known limitations:** No component-rendering test tooling was available. BLD-021b contains the approved muted-colour, text-size, logo and product-decision updates; its owner preview check is pending.
-- **Reviewer decision:** In progress until the owner checks the preview and the branch is merged.
+- **Reviewer decision:** Approved by the owner.
 
 ## BLD-021b — Final colour, text-size and decision updates
 - **Date:** 2026-12-09
-- **Status:** In progress until the owner's preview check passes and it is merged.
+- **Status:** Merged in PR #26 (merge commit 5fe7659) on 2026-12-09; owner preview check passed.
 - **Scope:** Set the final muted colour and minimum body/helper text size, remove the unapproved profile label and radio aria-invalid attributes, update palette tests, and record the owner's final logo, monetisation, homepage, Plans and launch sequencing decisions.
 - **Files changed:** `app/globals.css`, `app/profile/page.tsx`, `app/profile/profile-forms.tsx`, `tests/profile-ui.test.ts`, `PRODUCT_BRIEF.md`, `docs/UI_UX_SPEC.md`, `docs/DECISION_LOG.md`, `TASK_LOG.md`, `PROJECT_STATUS.md`.
 - **Tests:** `npm run lint` passed with four existing unused-argument warnings in untouched `lib/profile/publish-actions.ts` and no warnings from changed files; `npm run typecheck` passed; `npm run check:client-env` passed (`check-client-env: no server-only env var names found in client components.`); `npm test` passed (9 files, 212 tests); `npm run build` passed and emitted the route table below; `git diff --check` passed. `grep` is unavailable in PowerShell; `rg -n "text-xs" app/profile` reports only the allowed 12px Main chip.
 - **Built routes:** `/`, `/_not-found`, `/api/profile/photos`, `/auth/confirm`, `/discover`, `/forgot-password`, `/onboarding`, `/profile`, `/reset-password`, `/sign-in`, `/sign-up`.
 - **Known limitations:** Owner preview check is pending.
-- **Reviewer decision:** In progress until the owner checks the preview and the branch is merged.
+- **Reviewer decision:** Approved by the owner.
+
+## BLD-022 — Logo, icons and homepage fixes
+- **Date:** 2026-12-09
+- **Status:** In progress until checks pass and the owner checks the preview.
+- **Scope:** Implement logo variant A, generate app icons and manifest, replace the homepage and auth wordmarks, fix the specified homepage text and contrast issues, and add noindex Terms and Privacy placeholders.
+- **Files changed:** `app/eluda-mark.tsx`, `app/brand-header.tsx`, `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `app/manifest.ts`, `app/page.tsx`, `app/auth-page.tsx`, `app/auth-forms.tsx`, `app/onboarding/onboarding-form.tsx`, `app/onboarding/page.tsx`, `app/verify-email-panel.tsx`, `app/terms/page.tsx`, `app/privacy/page.tsx`, `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/maskable-512.png`, `scripts/generate-icons.mjs`, `tests/brand-assets.test.ts`, `docs/UI_UX_SPEC.md`, `TASK_LOG.md`, `PROJECT_STATUS.md`, and deleted `eluda_logo.png`.
+- **Tests:** `node scripts/generate-icons.mjs` passed and emitted metadata for all four PNGs below; `npm run lint` passed with four existing warnings in untouched `lib/profile/publish-actions.ts` and none in changed files; `npm run typecheck` passed; `npm run check:client-env` passed; `npm test` passed (10 files, 220 tests); `npm run build` passed and emitted the routes below; `git diff --check` passed. `tests/brand-assets.test.ts` validates images, ICO entries, manifest, noindex pages, contrast, zero legacy muted colors under `app/`, and shared brand header usage.
+- **Built routes:** `/`, `/_not-found`, `/api/profile/photos`, `/apple-icon.png`, `/auth/confirm`, `/discover`, `/forgot-password`, `/icon.svg`, `/manifest.webmanifest`, `/onboarding`, `/privacy`, `/profile`, `/reset-password`, `/sign-in`, `/sign-up`, `/terms`.
+- **PNG metadata (Sharp):** `app/apple-icon.png` 180×180, `hasAlpha: false`; `public/icons/icon-192.png` 192×192, `hasAlpha: true`; `public/icons/icon-512.png` 512×512, `hasAlpha: true`; `public/icons/maskable-512.png` 512×512, `hasAlpha: false`.
+- **Known limitations:** Historical `eluda_logo.png` mentions remain in `TASK_LOG.md` only. The owner preview check is pending.
+- **Reviewer decision:** In progress until checks pass and the owner checks the preview.
+
+## BLD-022b — Auth/onboarding text and shared brand header
+- **Date:** 2026-12-09
+- **Status:** Implemented; required automated checks pass; owner screenshot review is pending.
+- **Scope:** Replace the remaining legacy muted text color, raise helper text to 14px, add a shared top-left logo and wordmark header to home/auth/legal pages, and place the outlined Sign in action beside the home primary action.
+- **Files changed:** `app/brand-header.tsx`, `app/page.tsx`, `app/auth-page.tsx`, `app/terms/page.tsx`, `app/privacy/page.tsx`, `app/auth-forms.tsx`, `app/onboarding/onboarding-form.tsx`, `app/onboarding/page.tsx`, `app/verify-email-panel.tsx`, `tests/brand-assets.test.ts`, `docs/UI_UX_SPEC.md`, and `TASK_LOG.md`.
+- **Tests:** `npm run lint` passed with four existing warnings in untouched `lib/profile/publish-actions.ts` and no warnings in changed files; `npm run typecheck` passed; `npm run check:client-env` passed; `npm test` passed (10 files, 220 tests); `npm run build` passed for all expected routes; `git diff --check` passed; the app-wide legacy color scan and four-file `text-xs` scan returned no matches.
+- **Implemented:** Shared server-rendered `BrandHeader` is used by home, auth, Terms and Privacy; onboarding renders through `AuthPage`; the home page has one outlined Sign in CTA beside Create your account, with “Free to get started” below.
+- **Known limitations:** Owner screenshot review is pending for home at mobile and desktop widths, sign-in, sign-up and `/terms`.
