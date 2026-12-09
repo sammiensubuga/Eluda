@@ -65,7 +65,6 @@ export async function ProfileGate() {
       <ProfileHeader />
       <div className="mx-auto w-full max-w-xl space-y-5 px-5 pt-6 sm:pt-8">
         <section aria-labelledby="profile-identity-heading" className="rounded-3xl border border-line/70 bg-white p-5 shadow-[0_8px_28px_rgba(40,20,43,0.04)] sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your story</p>
           <h1 className="mt-2 font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl" id="profile-identity-heading">
             {profile.displayName}, {profile.age}
           </h1>

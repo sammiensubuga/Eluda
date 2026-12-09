@@ -56,8 +56,10 @@ describe("profile UI decision helpers", () => {
     expect(contrastRatio("#28142B", ivory)).toBeCloseTo(15.95, 1);
     expect(contrastRatio("#4A2148", ivory)).toBeCloseTo(12.2, 1);
     expect(contrastRatio(white, "#4A2148")).toBeCloseTo(13.11, 1);
-    expect(contrastRatio("#6F5D6E", ivory)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio("#6F5D6E", white)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#6B5A69", ivory)).toBeCloseTo(5.94, 1);
+    expect(contrastRatio("#6B5A69", white)).toBeCloseTo(6.38, 1);
+    expect(contrastRatio("#6B5A69", ivory)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#6B5A69", white)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#B42318", ivory)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#146C43", ivory)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#C4476F", ivory)).toBeLessThan(4.5);

@@ -9,7 +9,7 @@ The palette was approved on 2026-11-24. The profile screen uses Fraunces at weig
 | Ink | `#28142B` | Primary text |
 | Plum | `#4A2148` | Primary actions, selected pills and links |
 | Ivory | `#FBF6F0` | Page background |
-| Muted | `#6F5D6E` | Supporting text; this value or darker only |
+| Muted | `#6B5A69` | Supporting text; this value or darker only (5.94:1 on ivory, 6.38:1 on white) |
 | Line | `#D9C9D6` | Borders and dividers |
 | Error | `#B42318` | Error text and destructive actions |
 | Success | `#146C43` | Success text |
@@ -17,6 +17,8 @@ The palette was approved on 2026-11-24. The profile screen uses Fraunces at weig
 | Gold | `#B8893A` | Decorative accents only; never text or a background behind white text |
 
 Use only one primary button per screen state. Secondary actions are outlined. Status dots are decorative and their adjacent text carries the meaning. Errors and success messages appear as inline text with an icon and no enclosing box.
+
+Body and helper text is at least 14px.
 
 ## Profile screen
 

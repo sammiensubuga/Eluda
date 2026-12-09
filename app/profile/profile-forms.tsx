@@ -136,7 +136,6 @@ export function ProfileForms({ profile, children }: { profile: OwnProfile; child
                   <input
                     ref={index === 0 ? firstAvailabilityRef : undefined}
                     aria-describedby={availabilityFieldError ? "profile-availability-error" : "availability-helper"}
-                    aria-invalid={Boolean(availabilityFieldError)}
                     checked={draft.availability === value}
                     className="peer sr-only"
                     name="availability"
@@ -144,7 +143,7 @@ export function ProfileForms({ profile, children }: { profile: OwnProfile; child
                     type="radio"
                     value={value}
                   />
-                  <span className="flex min-h-11 items-center justify-center rounded-full px-2 text-center text-xs font-semibold text-muted transition peer-checked:bg-plum peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-plum sm:text-sm">
+                  <span className="flex min-h-11 items-center justify-center rounded-full px-2 text-center text-sm font-semibold text-muted transition peer-checked:bg-plum peer-checked:text-white peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-plum">
                     {label}
                   </span>
                 </label>
@@ -186,7 +185,6 @@ export function ProfileForms({ profile, children }: { profile: OwnProfile; child
                 <input
                   ref={index === 0 ? firstIntentRef : undefined}
                   aria-describedby={basicsFieldErrors?.intent ? "profile-intent-error" : undefined}
-                  aria-invalid={Boolean(basicsFieldErrors?.intent)}
                   checked={draft.intent === value}
                   className="peer sr-only"
                   name="intent"

@@ -160,11 +160,19 @@ Authentication: email and password with required email confirmation (2026-11-20)
 - Open question: whether a Hidden woman's photos stay visible to existing conversation partners remains open.
 
 ## Visual palette and profile screen (2026-11-24)
-- **Approved palette:** ink #28142B, plum #4A2148, ivory #FBF6F0, muted #6F5D6E, line #D9C9D6, error #B42318, success #146C43, rose #C4476F and gold #B8893A.
-- **Usage:** muted text is #6F5D6E or darker; gold is decorative only, never text or behind white text; rose is reserved for large text or buttons with white text and never small text on ivory; success and error text use their approved tokens. Fraunces 600 is the profile display font.
+- **Approved palette:** ink #28142B, plum #4A2148, ivory #FBF6F0, muted #6B5A69, line #D9C9D6, error #B42318, success #146C43, rose #C4476F and gold #B8893A.
+- **Usage:** muted text is #6B5A69 or darker; gold is decorative only, never text or behind white text; rose is reserved for large text or buttons with white text and never small text on ivory; success and error text use their approved tokens. Fraunces 600 is the profile display font.
 - Use one primary button per screen state.
 - A photo's ⋯ options menu replaces inline Make main and Delete controls. Profile changes use one Save changes button.
 - The logo mark and removal of the auth-page wordmark are part of the logo task.
+
+## Final decisions round (2026-11-24)
+- Logo and palette: logo variant A is approved (the E only, with the rose dot, in the plum square); the palette is approved; gold is decorative only; rose is used only for large text or buttons with white text.
+- Monetisation boundaries: likes, matches and any “who liked you” list stay free in the MVP; there is no paywall on profiles, photos, likes or matches; profile cards have no view counters, like counters or “online now” indicators; profiles have no phone number, WhatsApp icon or contact button (a number appears only inside an unlocked message). A paid “see who liked you” list may be revisited after launch only if conversion to a Plan is weak; the owner sets the threshold later.
+- Homepage redesign is deferred until before launch. Direction: a minimal single-screen hero with one headline, one “Create account” button, a small “Sign in” link and a footer (Terms, Privacy, Safety, Help). The hero idea is “What are you looking for?” with four large tappable choices (Meetups, Dating, Marriage, Make New Friends), each linking to sign-up with that intent preselected. Do not use photos of people until real members have agreed in writing to appear. Copy must say what Eluda is and that it is for Uganda. Do not copy another app’s layout, wording or imagery.
+- The Plans page is a later task near launch. Use one honest line under the main button (“Free to join. Men need a Plan to read and reply to messages. See plans.”) and a separate `/plans` page linked from the footer with the three Plans, what is free and a plain-language explanation of the lock. Write the copy once and reuse it in the See Plans modal. Label it “Plans are coming soon” if published before NylonPay works. Make no refund or auto-renewal claims until decided and built; the Brain reports what NylonPay supports first.
+- BLD-022 (icons from logo A and homepage fixes) follows BLD-021.
+- The queue after BLD-022 is the core path: entitlement model, message lock with bypass tests, realtime signals and NylonPay payments. Do no other design work before the core is built.
 
 ## Sign-up verification by email code (2026-11-22)
 - Sign-up confirmation moves from a link to a numeric code entered in the app; password reset remains link-based.
