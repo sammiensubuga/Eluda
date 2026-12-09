@@ -19,7 +19,7 @@ function appSourceFiles(directory: string, prefix = ""): string[] {
     const relativePath = path.posix.join(prefix, entry.name);
     const absolutePath = path.join(directory, entry.name);
     if (entry.isDirectory()) return appSourceFiles(absolutePath, relativePath);
-    return /\.(?:ts|tsx|css|svg)$/.test(entry.name) ? [relativePath] : [];
+    return /\.(?:ts|tsx|css)$/.test(entry.name) ? [relativePath] : [];
   });
 }
 
@@ -77,8 +77,8 @@ describe("Eluda brand assets and public pages", () => {
     expect(contrastRatio("#6B5A69", "#FBF6F0")).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("finds no stale homepage colors and documents the out-of-scope legacy text", () => {
-    const files = appSourceFiles(path.join(root, "app")).filter((file) => !file.startsWith("profile/"));
+  it("finds no legacy muted colors anywhere under app", () => {
+    const files = appSourceFiles(path.join(root, "app"));
     const matches: Array<{ file: string; color: string }> = [];
     for (const file of files) {
       const source = read(path.join("app", file)).toString("utf8");
@@ -87,13 +87,20 @@ describe("Eluda brand assets and public pages", () => {
       }
     }
 
-    const documentedLegacyFiles = [
-      "auth-forms.tsx",
-      "onboarding/onboarding-form.tsx",
-      "onboarding/page.tsx",
-      "verify-email-panel.tsx",
-    ].sort();
-    expect(matches.every(({ color }) => color === "#806e7e")).toBe(true);
-    expect([...new Set(matches.map(({ file }) => file))].sort()).toEqual(documentedLegacyFiles);
+    expect(matches).toEqual([]);
+  });
+
+  it("uses the shared server-rendered brand header on public and auth pages", () => {
+    const header = read("app/brand-header.tsx").toString("utf8");
+    const homepage = read("app/page.tsx").toString("utf8");
+    const authPage = read("app/auth-page.tsx").toString("utf8");
+
+    expect(header).not.toContain("use client");
+    for (const file of ["app/page.tsx", "app/auth-page.tsx", "app/terms/page.tsx", "app/privacy/page.tsx"]) {
+      expect(read(file).toString("utf8"), file).toContain("BrandHeader");
+    }
+    expect(homepage.match(/href="\/sign-in"/g)).toHaveLength(1);
+    expect(homepage.indexOf('href="/sign-in"')).toBeGreaterThan(homepage.indexOf('href="/sign-up"'));
+    expect(authPage).not.toContain('<Link href="/" aria-label="Eluda home" className="mb-8 self-center">');
   });
 });

@@ -70,7 +70,7 @@ export function OnboardingForm() {
       <section className="mt-8 space-y-5" aria-label="Confirm your age">
         <h2 ref={ageConfirmationHeading} className="text-xl font-semibold tracking-tight" tabIndex={-1}>Confirm your age</h2>
         <p className="text-sm leading-6 text-[#6f5b6d]">You are <strong>{state.age}</strong>. Is that right?</p>
-        <p className="text-sm text-[#806e7e]">Your date of birth can’t be changed after this.</p>
+        <p className="text-sm text-[#6B5A69]">Your date of birth can’t be changed after this.</p>
         <form action={formAction} className="space-y-4" noValidate>
           <input name="gender" type="hidden" value={values.gender ?? ""} />
           <input name="dateOfBirth" type="hidden" value={values.dateOfBirth ?? ""} />
@@ -122,7 +122,7 @@ export function OnboardingForm() {
           ))}
         </div>
         <FieldError id="onboarding-gender-error" message={fieldError("gender")} />
-        <p className="mt-1.5 text-xs text-[#806e7e]">You can’t change this later.</p>
+        <p className="mt-1.5 text-sm text-[#6B5A69]">You can’t change this later.</p>
       </fieldset>
 
       <div>
@@ -157,7 +157,7 @@ export function OnboardingForm() {
           value={values.displayName ?? ""}
         />
         <FieldError id="onboarding-display-name-error" message={fieldError("displayName")} />
-        <p id="onboarding-display-name-hint" className="mt-1.5 text-xs text-[#806e7e]">2 to 30 characters. Letters, spaces, hyphens and apostrophes.</p>
+        <p id="onboarding-display-name-hint" className="mt-1.5 text-sm text-[#6B5A69]">2 to 30 characters. Letters, spaces, hyphens and apostrophes.</p>
       </div>
 
       <fieldset aria-describedby={fieldError("intent") ? "onboarding-intent-error" : undefined} className="min-w-0">
@@ -183,7 +183,7 @@ export function OnboardingForm() {
           ))}
         </div>
         <FieldError id="onboarding-intent-error" message={fieldError("intent")} />
-        <p className="mt-1.5 text-xs text-[#806e7e]">You can change this any time.</p>
+        <p className="mt-1.5 text-sm text-[#6B5A69]">You can change this any time.</p>
       </fieldset>
 
       {formError && <p className="text-sm leading-5 text-[#b42318]" role="alert">{formError}</p>}

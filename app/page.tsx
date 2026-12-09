@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EludaMark } from "./eluda-mark";
+import { BrandHeader } from "./brand-header";
 
 export default function Home() {
   return (
@@ -7,15 +7,7 @@ export default function Home() {
       <div className="relative isolate">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#e8b4c5]/40 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-[26rem] h-72 w-72 rounded-full bg-[#d8c2df]/50 blur-3xl" />
-        <header className="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
-          <Link href="/" aria-label="Eluda home" className="flex items-center gap-3">
-            <EludaMark size={44} />
-            <span className="text-xl font-semibold tracking-[0.08em]">Eluda</span>
-          </Link>
-          <Link href="/sign-in" className="rounded-full border border-[#4a2148]/15 px-4 py-2.5 text-sm font-semibold transition hover:border-[#4a2148]/40 hover:bg-white/70">
-            Sign in
-          </Link>
-        </header>
+        <BrandHeader className="relative" />
 
         <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:px-12 lg:pb-28 lg:pt-14">
           <div className="relative z-10 max-w-2xl">
@@ -33,8 +25,11 @@ export default function Home() {
               <Link href="/sign-up" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#4a2148] px-7 text-base font-semibold text-white shadow-xl shadow-[#4a2148]/20 transition hover:-translate-y-0.5 hover:bg-[#5b2a58] focus:outline-none focus:ring-4 focus:ring-[#b87aa5]/40">
                 Create your account
               </Link>
-              <span className="px-2 text-sm text-[#6B5A69]">Free to get started</span>
+              <Link href="/sign-in" className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#4A2148] px-7 text-base font-semibold text-[#4A2148] transition hover:bg-white/70 focus:outline-none focus:ring-4 focus:ring-[#b87aa5]/40">
+                Sign in
+              </Link>
             </div>
+            <p className="mt-3 text-sm text-[#6B5A69]">Free to get started</p>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#e8dce2] pt-6 text-sm text-[#6B5A69]">
               <span className="flex items-center gap-2"><span className="text-[#9a527d]">✦</span> Privacy-minded by design</span>
               <span className="flex items-center gap-2"><span className="text-[#9a527d]">✦</span> You choose what to share</span>

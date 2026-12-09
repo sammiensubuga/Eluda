@@ -30,7 +30,7 @@ export default function OnboardingPage() {
           kind="sign-in"
           title="Let’s set up your account"
           description="A few details so Eluda can show you the right people."
-          form={<p aria-busy="true" className="mt-8 text-sm text-[#806e7e]">Loading your account…</p>}
+          form={<p aria-busy="true" className="mt-8 text-sm text-[#6B5A69]">Loading your account…</p>}
         />
       }
     >

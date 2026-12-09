@@ -135,7 +135,7 @@ function PasswordField({
         </button>
       </div>
       <FieldError id={errorId} message={error} />
-      {showHint && <span id={hintId} className="mt-1 block text-xs font-normal text-[#806e7e]">Use at least 10 characters.</span>}
+      {showHint && <span id={hintId} className="mt-1 block text-sm font-normal text-[#6B5A69]">Use at least 10 characters.</span>}
     </div>
   );
 }
@@ -227,7 +227,7 @@ export function AuthForm({ kind }: { kind: AuthFormKind }) {
         <p className="mt-3 text-sm leading-6 text-[#6f5b6d]" role="status">
           If an account exists for <strong>{confirmedEmail}</strong>, we’ve sent a link to reset your password. It can take a minute to arrive.
         </p>
-        <p className="mt-6 text-center text-sm text-[#806e7e]">
+        <p className="mt-6 text-center text-sm text-[#6B5A69]">
           <Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-in">Back to sign in</Link>
         </p>
       </section>
@@ -309,10 +309,10 @@ export function AuthForm({ kind }: { kind: AuthFormKind }) {
           {pending ? "Please wait…" : isSignUp ? "Create account" : isSignIn ? "Sign in" : isForgotPassword ? "Send reset link" : "Update password"}
         </button>
       </form>
-      {isSignIn && <p className="mt-5 text-center text-sm text-[#806e7e]"><Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/forgot-password">Forgot password?</Link></p>}
-      {isSignIn && <p className="mt-6 text-center text-sm text-[#806e7e]">New to Eluda? <Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-up">Create an account</Link></p>}
-      {isSignUp && <p className="mt-6 text-center text-sm text-[#806e7e]">Already have an account? <Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-in">Sign in</Link></p>}
-      {(isForgotPassword || isPasswordReset) && <p className="mt-6 text-center text-sm text-[#806e7e]"><Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-in">Back to sign in</Link></p>}
+      {isSignIn && <p className="mt-5 text-center text-sm text-[#6B5A69]"><Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/forgot-password">Forgot password?</Link></p>}
+      {isSignIn && <p className="mt-6 text-center text-sm text-[#6B5A69]">New to Eluda? <Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-up">Create an account</Link></p>}
+      {isSignUp && <p className="mt-6 text-center text-sm text-[#6B5A69]">Already have an account? <Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-in">Sign in</Link></p>}
+      {(isForgotPassword || isPasswordReset) && <p className="mt-6 text-center text-sm text-[#6B5A69]"><Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-in">Back to sign in</Link></p>}
     </>
   );
 }

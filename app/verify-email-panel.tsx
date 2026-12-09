@@ -46,7 +46,7 @@ export function VerifyEmailPanel({
       <p className="mt-3 text-sm leading-6 text-[#6f5b6d]" role="status">
         We’ve sent a code to <strong>{email}</strong>. Enter it below to confirm your email. If you don’t see it in your inbox, check your spam folder.
       </p>
-      {notice && <p className="mt-3 text-sm leading-6 text-[#806e7e]">{notice}</p>}
+      {notice && <p className="mt-3 text-sm leading-6 text-[#6B5A69]">{notice}</p>}
 
       <form
         action={formAction}
@@ -108,10 +108,10 @@ export function VerifyEmailPanel({
         >
           Resend email
         </button>
-        <p className="mt-1.5 min-h-5 text-sm text-[#806e7e]" aria-live="polite">
+        <p className="mt-1.5 min-h-5 text-sm text-[#6B5A69]" aria-live="polite">
           {resendPending ? "Sending…" : resendState.status === "success" ? "If a confirmation is pending for this address, we’ve sent a new code." : ""}
         </p>
-        <p className="min-h-5 text-sm text-[#806e7e]" aria-live="polite">
+        <p className="min-h-5 text-sm text-[#6B5A69]" aria-live="polite">
           {countdown > 0 ? `Resend in ${countdown}s` : ""}
         </p>
       </form>
@@ -123,7 +123,7 @@ export function VerifyEmailPanel({
       >
         Use a different email
       </button>
-      <p className="mt-4 text-center text-sm text-[#806e7e]">
+      <p className="mt-4 text-center text-sm text-[#6B5A69]">
         Already confirmed? <Link className="font-semibold text-[#63345d] underline underline-offset-4" href="/sign-in">Sign in</Link>
       </p>
     </section>
