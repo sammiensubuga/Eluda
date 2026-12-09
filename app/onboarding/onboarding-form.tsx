@@ -149,7 +149,7 @@ export function OnboardingForm() {
           autoComplete="nickname"
           aria-describedby={fieldError("displayName") ? "onboarding-display-name-error" : "onboarding-display-name-hint"}
           aria-invalid={Boolean(fieldError("displayName"))}
-          className={`mt-2 min-h-12 w-full rounded-xl border bg-white px-4 text-base text-[#28142b] outline-none transition placeholder:text-[#9a8998] focus:ring-4 focus:ring-[#b87aa5]/20 ${fieldError("displayName") ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
+          className={`mt-2 min-h-12 w-full rounded-xl border bg-white px-4 text-base text-[#28142b] outline-none transition placeholder:text-[#6B5A69] focus:ring-4 focus:ring-[#b87aa5]/20 ${fieldError("displayName") ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
           id="onboarding-display-name"
           name="displayName"
           onChange={(event) => updateField("displayName", event.currentTarget.value)}

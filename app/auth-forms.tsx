@@ -107,7 +107,7 @@ function PasswordField({
           autoComplete={autoComplete}
           aria-describedby={descriptions || undefined}
           aria-invalid={hasError}
-          className={`min-h-12 w-full rounded-xl border bg-white px-4 pr-14 text-base text-[#28142b] outline-none transition placeholder:text-[#9a8998] focus:ring-4 focus:ring-[#b87aa5]/20 ${hasError ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
+          className={`min-h-12 w-full rounded-xl border bg-white px-4 pr-14 text-base text-[#28142b] outline-none transition placeholder:text-[#6B5A69] focus:ring-4 focus:ring-[#b87aa5]/20 ${hasError ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
           id={id}
           minLength={autoComplete === "new-password" ? 10 : undefined}
           name={name}
@@ -255,7 +255,7 @@ export function AuthForm({ kind }: { kind: AuthFormKind }) {
               autoComplete="email"
               aria-describedby={fieldError("email") ? `${kind}-email-error` : signInFailure ? "sign-in-failure" : undefined}
               aria-invalid={Boolean(fieldError("email") || signInFailure)}
-              className={`mt-2 min-h-12 w-full rounded-xl border bg-white px-4 text-base text-[#28142b] outline-none transition placeholder:text-[#9a8998] focus:ring-4 focus:ring-[#b87aa5]/20 ${fieldError("email") || signInFailure ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
+              className={`mt-2 min-h-12 w-full rounded-xl border bg-white px-4 text-base text-[#28142b] outline-none transition placeholder:text-[#6B5A69] focus:ring-4 focus:ring-[#b87aa5]/20 ${fieldError("email") || signInFailure ? "border-[#b42318] focus:border-[#b42318]" : "border-[#dfd1d9] focus:border-[#9a527d]"}`}
               id={`${kind}-email`}
               name="email"
               onChange={(event) => {

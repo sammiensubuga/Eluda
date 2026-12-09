@@ -40,4 +40,4 @@ About you includes display name and four intent pills. Availability and profile 
 
 ## Logo
 
-The logo mark and removal of the Eluda wordmark from auth pages are reserved for the separate logo task.
+Logo variant A is implemented: the E in the plum square with the rose dot (main mark rx 30). The simplified favicon uses rx 26 without the dot. Apple and maskable icons are full-bleed with the mark inside the safe zone. Generated files: `app/eluda-mark.tsx`, `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `app/manifest.ts`, `public/icons/icon-192.png`, `public/icons/icon-512.png` and `public/icons/maskable-512.png`. Run `scripts/generate-icons.mjs` to regenerate the image assets. Auth pages show the mark without the wordmark.

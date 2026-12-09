@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { EludaMark } from "./eluda-mark";
 import { AuthForm } from "./auth-forms";
 
 const pageContent = {
@@ -40,10 +41,10 @@ export function AuthPage({
   return (
     <main className="min-h-screen bg-[#fbf6f0] px-4 py-8 text-[#28142b] sm:px-6 sm:py-12">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-md flex-col justify-center">
-        <Link className="mb-8 self-center text-xl font-semibold tracking-[0.08em] text-[#4a2148]" href="/">Eluda</Link>
+        <Link href="/" aria-label="Eluda home" className="mb-8 self-center"><EludaMark size={48} /></Link>
         <section className="rounded-3xl border border-[#eadde3] bg-white/90 p-6 shadow-xl shadow-[#4a2148]/5 sm:p-9">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title ?? content.title}</h1>
-          <p className="mt-2 text-sm leading-6 text-[#806e7e]">{description ?? content.description}</p>
+          <p className="mt-2 text-sm leading-6 text-[#6B5A69]">{description ?? content.description}</p>
           {children}
           {form ?? <AuthForm kind={kind} />}
         </section>
