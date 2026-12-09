@@ -477,3 +477,23 @@ This file records implementation work and its evidence. Keep entries concise and
 - **Tests:** `npm run lint`, `npm run typecheck`, `npm run check:client-env`, `npm test` (207 tests across 8 files), `npm run build`, and `git diff --check` passed. The owner's preview check is pending.
 - **Known limitations:** No component rendering tests; the visibility function and the deletion helper are not wired to any feature yet.
 - **Reviewer decision:** In progress until the owner's preview check passes and the branch is merged.
+
+## BLD-021 — Profile screen redesign and approved palette
+- **Date:** 2026-11-24
+- **Status:** In progress until checks pass, the owner's preview check passes and the branch is merged.
+- **Scope:** Redesign the profile screen, photo options sheet and accessible photo controls; combine profile edits into one save action; record the approved palette, typography and contrast rules.
+- **Files changed:** `PRODUCT_BRIEF.md`, `PROJECT_STATUS.md`, `TASK_LOG.md`, `app/globals.css`, `app/layout.tsx`, `app/profile/page.tsx`, `app/profile/profile-forms.tsx`, `app/profile/photo-manager.tsx`, `app/profile/publish-panel.tsx`, `app/profile/photo-options-sheet.tsx`, `app/profile/profile-copy.ts`, `docs/DECISION_LOG.md`, `docs/UI_UX_SPEC.md`, `tests/profile-ui.test.ts`.
+- **Tests:** `npm run lint` passed with 6 warnings (2 `aria-invalid` warnings on radio inputs in `app/profile/profile-forms.tsx`; 4 existing unused-argument warnings in `lib/profile/publish-actions.ts`); `npm run typecheck` passed; `npm run check:client-env` passed; `npm test` passed (9 files, 212 tests); `npm run build` passed and emitted the route table below; `git diff --check` passed. No `routes:list` script exists in `package.json`.
+- **Built routes:** `/`, `/_not-found`, `/api/profile/photos`, `/auth/confirm`, `/discover`, `/forgot-password`, `/onboarding`, `/profile`, `/reset-password`, `/sign-in`, `/sign-up`.
+- **Known limitations:** No component-rendering test tooling was available. BLD-021b contains the approved muted-colour, text-size, logo and product-decision updates; its owner preview check is pending.
+- **Reviewer decision:** In progress until the owner checks the preview and the branch is merged.
+
+## BLD-021b — Final colour, text-size and decision updates
+- **Date:** 2026-12-09
+- **Status:** In progress until the owner's preview check passes and it is merged.
+- **Scope:** Set the final muted colour and minimum body/helper text size, remove the unapproved profile label and radio aria-invalid attributes, update palette tests, and record the owner's final logo, monetisation, homepage, Plans and launch sequencing decisions.
+- **Files changed:** `app/globals.css`, `app/profile/page.tsx`, `app/profile/profile-forms.tsx`, `tests/profile-ui.test.ts`, `PRODUCT_BRIEF.md`, `docs/UI_UX_SPEC.md`, `docs/DECISION_LOG.md`, `TASK_LOG.md`, `PROJECT_STATUS.md`.
+- **Tests:** `npm run lint` passed with four existing unused-argument warnings in untouched `lib/profile/publish-actions.ts` and no warnings from changed files; `npm run typecheck` passed; `npm run check:client-env` passed (`check-client-env: no server-only env var names found in client components.`); `npm test` passed (9 files, 212 tests); `npm run build` passed and emitted the route table below; `git diff --check` passed. `grep` is unavailable in PowerShell; `rg -n "text-xs" app/profile` reports only the allowed 12px Main chip.
+- **Built routes:** `/`, `/_not-found`, `/api/profile/photos`, `/auth/confirm`, `/discover`, `/forgot-password`, `/onboarding`, `/profile`, `/reset-password`, `/sign-in`, `/sign-up`.
+- **Known limitations:** Owner preview check is pending.
+- **Reviewer decision:** In progress until the owner checks the preview and the branch is merged.

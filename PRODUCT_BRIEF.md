@@ -143,7 +143,7 @@ This is an architecture decision, not a claim that anything is built. Source fil
 
 ## 9. Visual direction
 
-Provisional direction: deep plum, warm ivory, rose pink and restrained gold accents. These tokens remain provisional until approved in the UI/UX review.
+Approved (palette and logo mark, 2026-11-24): ink #28142B, plum #4A2148, ivory #FBF6F0, muted #6B5A69, line #D9C9D6, error #B42318, success #146C43, rose #C4476F and gold #B8893A. Use muted only at #6B5A69 or darker; gold is decorative only and must not be text or sit behind white text; rose is for large text or buttons with white text, never small text on ivory; success and error text use only the specified values. Contrast ratios: ink/ivory 15.95:1; plum/ivory 12.20:1; white/plum 13.11:1; muted/ivory 5.94:1 and muted/white 6.38:1; error/ivory 6.12:1; success/ivory 6.00:1; rose/ivory 4.36:1 (not allowed for small text); white/rose 4.69:1; gold/ivory 2.93:1 and white/gold 3.14:1 (decorative only); retired grey #806E7E/ivory 4.39:1. Body and helper text is at least 14px. The approved logo mark is variant A: the E only, with the rose dot, in the plum square. Use one primary button per screen state.
 
 ## 10. Decisions and open questions
 
@@ -162,6 +162,7 @@ Provisional direction: deep plum, warm ivory, rose pink and restrained gold acce
 - Daily Picks are a normal Discover recommendation component.
 - VIP/VVIP profile tiers, restricted or blurred photos, priority placement and rewind are removed.
 - Safety and privacy controls remain free.
+- Monetisation boundaries (2026-11-24): likes, matches and any 'who liked you' list stay free in the MVP; there is no paywall on profiles, photos, likes or matches; no view counters, like counters or 'online now' indicators on profile cards; no phone number, WhatsApp icon or contact button on any profile (a number appears only inside an unlocked message). A paid 'see who liked you' list may be revisited after launch only if conversion to a Plan is weak; the threshold is set later by the owner.
 - Instant account deletion and webhook-driven payment activation are required.
 - The Next.js application lives at the repository root; the legacy backend directory has been removed.
 - Relationship intents: exactly four (Meetups, Dating, Marriage, Make New Friends); a profile holds one and can change it at any time.

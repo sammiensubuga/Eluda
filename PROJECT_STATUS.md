@@ -1,7 +1,7 @@
 # ELUDA Project Status
 
 **Status:** Early build: documentation baseline reconciled, authentication and onboarding implemented
-**Last updated:** 2026-11-23
+**Last updated:** 2026-12-09
 **Working branch:** `feat/public-access-foundation`
 **Production branch:** `main`
 **Production URL:** https://eluda.vercel.app
@@ -44,16 +44,26 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 - BLD-018: age confirmation before account creation and a signed-in profile page for name, age, intent and women's availability are implemented and unit-tested (6 files, 162 tests); the owner's preview check is pending.
 - BLD-019: profile photo processing, private owner-only upload/display/delete/main selection and upload rate limiting are implemented. Merged in PR #24 (merge commit `807c3ef`) on 2026-11-23. The owner ran the preview upload test; the Brain then read the database and Vercel read-only: 3 photo rows and 3 stored objects with none unmatched in either direction, all image/jpeg, positions 0 to 2, no Vercel runtime errors in the previous 24 hours, so sharp ran on Vercel. Removal of location data is proven by unit tests with fixtures, not by inspecting a stored photo. The rate-limit migration was applied by the owner on 2026-11-23 and verified by the Brain.
 - BLD-020: profile publish/unpublish actions, minimum-photo enforcement, the pure photo visibility rule, viewer photo URL service, and account-deletion photo helper are implemented; 207 tests across 8 files pass. The visibility function and deletion helper are not wired to a feature, no component rendering tests are available, and the owner's preview check is pending.
-- Next task: Decide Discovery rules (district list, Daily Picks logic) and the first conversation features; the owner's decisions are needed before the next build task.
+- BLD-021: profile screen redesign, photo options sheet and approved palette helpers are implemented and unit-tested; BLD-021b contains the final muted-colour and text-size fixes; the owner's preview check is pending.
+- Next task: BLD-022 (icons from logo A and homepage fixes), then the core path: entitlement model, message lock with bypass tests, realtime signals, NylonPay payments.
 
 ## Launch blockers (not blocking the MVP build)
 1. Verification for women before they can message men (method and provider open). The main abuse risk is fake-female accounts messaging men to drive paid unlocks; gender immutability does not address it.
-2. Data-protection obligations and the 18+ approach.
+2. Data protection and a real age-verification approach.
 3. Supabase Realtime plan limits (concurrent connections and message volume).
-4. Production email: Gmail SMTP is for development only. Before launch, buy a domain and send through a transactional email provider (Resend is the candidate) from a verified domain.
-5. Supabase security advisor: leaked-password protection is disabled and is only available on the Supabase Pro plan and above; decide before launch whether to upgrade.
-6. Supabase per-IP rate limits may see Vercel server addresses and not user addresses because auth calls are made from Server Actions; add application-level rate limiting or confirm the behaviour before launch.
-7. Photo moderation and takedown: a report-photo path and a way for the owner to remove a photo or ban an account quickly, alongside verification for women.
+4. Photo moderation and takedown: a report-photo path and a way for the owner to remove a photo or ban an account quickly.
+5. Real Terms and Privacy pages, with Uganda data-protection review.
+6. Production email: Gmail SMTP is for development only. Before launch, buy a domain and send through a transactional email provider (Resend is the candidate) from a verified domain.
+7. Supabase security advisor: leaked-password protection is disabled and is only available on the Supabase Pro plan and above; decide before launch whether to upgrade.
+8. Supabase per-IP rate limits may see Vercel server addresses and not user addresses because auth calls are made from Server Actions; add application-level rate limiting or confirm the behaviour before launch.
+
+## Post-launch
+- Lock-to-Plan conversion metrics.
+
+## Later tasks
+- Homepage redesign before launch (direction in the Decision Log).
+- Plans page near launch.
+- A separate production Supabase project and production environment before any merge to `main` (the owner decides the merge).
 
 ## Previously confirmed
 - Repository: `sammiensubuga/Eluda`.
@@ -86,7 +96,7 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-Decide Discovery rules (district list, Daily Picks logic) and the first conversation features; the owner's decisions are needed before the next build task.
+BLD-022 (icons from logo A and homepage fixes), then the core path: entitlement model, message lock with bypass tests, realtime signals, NylonPay payments.
 
 ## Update rules
 For every status update, distinguish:
