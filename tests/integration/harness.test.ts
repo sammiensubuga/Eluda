@@ -109,7 +109,7 @@ describe.skipIf(!hasTestDatabase())("Postgres integration harness", () => {
     const userB = await createUser({ gender: "MALE" });
     const conversation = await createConversation(userA.id, userB.id);
     expect(conversation.id).toBeTruthy();
-    expect(conversation.user_a_id).toBeLessThan(conversation.user_b_id);
+    expect(conversation.user_a_id < conversation.user_b_id).toBe(true);
 
     await truncateAllTables();
     const countExpression = expectedTables.map((table) => `(SELECT count(*) FROM "${table}")`).join(" + ");
