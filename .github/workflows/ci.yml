@@ -18,6 +18,21 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          # This password is for a throwaway CI-only container, not a secret.
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: eluda_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d eluda_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +44,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:client-env
       - run: npm test
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/eluda_test
+          REQUIRE_TEST_DB: "1"
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"

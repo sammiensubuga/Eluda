@@ -1,6 +1,6 @@
 # ELUDA Data Model and Authorization
 
-**Status:** Approved design (owner decisions, 2026-10-29). Nothing in this document is implemented. The hosted Supabase project was verified empty on 2026-10-28.
+**Status:** Approved design (owner decisions, 2026-10-29). Implemented so far: identity tables, onboarding, profile, photo pipeline, publish, rate limiter, and migrations through `rate_limit_counters` (applied to the Eluda dev project). Not yet implemented: conversations/messaging logic, entitlements, payments, and realtime.
 **Authority:** `PRODUCT_BRIEF.md` is authoritative for product rules. If this document and the brief differ, stop and ask the owner.
 
 ## 1. Principles
@@ -167,3 +167,7 @@ select o.name from storage.objects o where o.bucket_id = 'profile-photos' and no
 ```sql
 select p.id from public.profile_photos p where not exists (select 1 from storage.objects o where o.bucket_id = 'profile-photos' and o.name = p.storage_path);
 ```
+
+## Integration test harness (BLD-023)
+
+The integration tests use the throwaway local Postgres database named by `TEST_DATABASE_URL`. Before resetting it, the harness permits only `localhost`, `127.0.0.1` or `::1` and a database named `eluda_test` or `eluda_test_<lowercase letters or digits>`; it also verifies the connected database name before dropping the `public` schema. `REQUIRE_TEST_DB=1` makes a missing `TEST_DATABASE_URL` fail the run instead of silently skipping integration tests. CI uses a `postgres:16` container and requires the test database. Locally, integration tests are skipped when `TEST_DATABASE_URL` is unset.

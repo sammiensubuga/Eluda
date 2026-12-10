@@ -1,13 +1,13 @@
 # ELUDA Project Status
 
 **Status:** Early build: documentation baseline reconciled, authentication and onboarding implemented
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 **Working branch:** `feat/public-access-foundation`
 **Production branch:** `main`
 **Production URL:** https://eluda.vercel.app
 
 ## Summary
-ELUDA is a Next.js application at the repository root. The 14-table data model is applied to the Eluda dev database. Email and password authentication (with sign-up verification by emailed code and password reset by link), onboarding, profile editing, profile photos and profile publishing are implemented. Discovery, viewing other profiles, photo moderation, messaging, Plans and payments are not implemented. This status is a cautious baseline, not a complete repository, security or deployment audit.
+ELUDA is a Next.js application at the repository root. The 15-table data model is applied to the Eluda dev database. Email and password authentication (with sign-up verification by emailed code and password reset by link), onboarding, profile editing, profile photos and profile publishing are implemented. Discovery, viewing other profiles, photo moderation, messaging, Plans and payments are not implemented. This status is a cautious baseline, not a complete repository, security or deployment audit.
 
 ## Documentation progress
 - `PRODUCT_BRIEF.md`: updated to record the final stack, Plans, blind-lock messaging rules and Meetups category. Saved in commit `6c2938c0cfa01d338382b20fda7dd3539e06c0ab`.
@@ -45,7 +45,8 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 - BLD-019: profile photo processing, private owner-only upload/display/delete/main selection and upload rate limiting are implemented. Merged in PR #24 (merge commit `807c3ef`) on 2026-11-23. The owner ran the preview upload test; the Brain then read the database and Vercel read-only: 3 photo rows and 3 stored objects with none unmatched in either direction, all image/jpeg, positions 0 to 2, no Vercel runtime errors in the previous 24 hours, so sharp ran on Vercel. Removal of location data is proven by unit tests with fixtures, not by inspecting a stored photo. The rate-limit migration was applied by the owner on 2026-11-23 and verified by the Brain.
 - BLD-020: profile publish/unpublish actions, minimum-photo enforcement, the pure photo visibility rule, viewer photo URL service, and account-deletion photo helper are implemented; 207 tests across 8 files pass. The visibility function and deletion helper are not wired to a feature, no component rendering tests are available, and the owner's preview check is pending.
 - BLD-021: profile screen redesign, photo options sheet and approved palette helpers are merged in PR #26 (merge commit `5fe7659`); the owner preview check passed.
-- BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are implemented; lint, typecheck, client-env, 219 tests and build passed; the owner's preview check is pending.
+- BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are implemented; lint, typecheck, client-env, 220 tests and build passed; the owner's preview check is pending.
+- BLD-023: local Postgres integration test harness and required CI Postgres 16 service are implemented; local validation and CI status are recorded in `TASK_LOG.md`.
 - Next task: the core path (entitlement model, message lock with bypass tests, realtime signals, NylonPay payments).
 
 ## Launch blockers (not blocking the MVP build)
@@ -84,8 +85,8 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 | Profile creation/discovery | Onboarding, the profile page, photos and publishing are implemented; Discovery, viewing other profiles and photo moderation are not | Owner preview check for BLD-020; define Discovery rules |
 | Likes/matches/chat | Not confirmed implemented | Inspect routes and code |
 | Privacy/safety controls | Requirements documented; implementation unverified | Audit code and tests |
-| Backend/database | 14 tables with RLS applied to the Eluda dev database (BLD-011); Prisma Client first used at runtime by onboarding (BLD-015); gender-immutability migration applied by the owner and verified by the Brain (BLD-015c) | Brain verified the trigger and database security state; production application needs separate approval |
-| Automated tests | Vitest and CI (BLD-007); 8 files, 207 tests; no component rendering tests | Add tests with each feature task |
+| Backend/database | 15 tables with RLS applied to the Eluda dev database (BLD-011); Prisma Client first used at runtime by onboarding (BLD-015); gender-immutability migration applied by the owner and verified by the Brain (BLD-015c) | Brain verified the trigger and database security state; production application needs separate approval |
+| Automated tests | Vitest and CI (BLD-007, BLD-023); local integration harness skips without `TEST_DATABASE_URL`, while CI requires its Postgres 16 service | Check the CI result of each PR |
 | Build/lint | CI runs lint, typecheck, client-env, tests and build on every PR (BLD-007) | Check the CI result of each PR |
 | Production readiness | Not established | Security, functional, privacy and release review required |
 
@@ -97,7 +98,7 @@ ELUDA is a Next.js application at the repository root. The 14-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-The core path (entitlement model, message lock with bypass tests, realtime signals, NylonPay payments).
+BLD-024: Plan catalogue and entitlement check.
 
 ## Update rules
 For every status update, distinguish:
