@@ -171,3 +171,7 @@ select p.id from public.profile_photos p where not exists (select 1 from storage
 ## Integration test harness (BLD-023)
 
 The integration tests use the throwaway local Postgres database named by `TEST_DATABASE_URL`. Before resetting it, the harness permits only `localhost`, `127.0.0.1` or `::1` and a database named `eluda_test` or `eluda_test_<lowercase letters or digits>`; it also verifies the connected database name before dropping the `public` schema. `REQUIRE_TEST_DB=1` makes a missing `TEST_DATABASE_URL` fail the run instead of silently skipping integration tests. CI uses a `postgres:16` container and requires the test database. Locally, integration tests are skipped when `TEST_DATABASE_URL` is unset.
+
+## Plans and entitlement (BLD-024)
+
+The server-side catalogue defines Spark Plan (UGX 5,000 for 24 hours), Connect Plan (UGX 15,000 for 7 days) and Plus Plan (UGX 30,000 for 30 days); Eluda Free (UGX 0) is outside the Plan codes and has no entitlement row. A Plan is active when `starts_at <= now < ends_at`, and access is read from stored entitlements on every call without caching. New entitlements stack at the latest existing end time, or start at payment confirmation when no Plan remains active. Each payment has at most one entitlement. `grantPlanEntitlement` locks the user row while validating the confirmed payment and creating its entitlement.

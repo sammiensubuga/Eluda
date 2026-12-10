@@ -45,9 +45,10 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 - BLD-019: profile photo processing, private owner-only upload/display/delete/main selection and upload rate limiting are implemented. Merged in PR #24 (merge commit `807c3ef`) on 2026-11-23. The owner ran the preview upload test; the Brain then read the database and Vercel read-only: 3 photo rows and 3 stored objects with none unmatched in either direction, all image/jpeg, positions 0 to 2, no Vercel runtime errors in the previous 24 hours, so sharp ran on Vercel. Removal of location data is proven by unit tests with fixtures, not by inspecting a stored photo. The rate-limit migration was applied by the owner on 2026-11-23 and verified by the Brain.
 - BLD-020: profile publish/unpublish actions, minimum-photo enforcement, the pure photo visibility rule, viewer photo URL service, and account-deletion photo helper are implemented; 207 tests across 8 files pass. The visibility function and deletion helper are not wired to a feature, no component rendering tests are available, and the owner's preview check is pending.
 - BLD-021: profile screen redesign, photo options sheet and approved palette helpers are merged in PR #26 (merge commit `5fe7659`); the owner preview check passed.
-- BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are implemented; lint, typecheck, client-env, 220 tests and build passed; the owner's preview check is pending.
-- BLD-023: local Postgres integration test harness and required CI Postgres 16 service are implemented; local validation and CI status are recorded in `TASK_LOG.md`.
-- Next task: the core path (entitlement model, message lock with bypass tests, realtime signals, NylonPay payments).
+- BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are merged in PR #27 (merge commit `5cbbcd3`); the owner's preview check passed.
+- BLD-023: local Postgres integration test harness and required CI Postgres 16 service are merged in PR #28 (merge commit `5f27c28`); CI is green.
+- BLD-024: Plan catalogue and server-side active-entitlement and grant functions are implemented; unit tests run locally and real Postgres integration tests will run in CI after the PR opens.
+- Next task: BLD-025, messaging core (conversation rules, sending, locked read model).
 
 ## Launch blockers (not blocking the MVP build)
 1. Verification for women before they can message men (method and provider open). The main abuse risk is fake-female accounts messaging men to drive paid unlocks; gender immutability does not address it.
@@ -98,7 +99,7 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-BLD-024: Plan catalogue and entitlement check.
+BLD-025: messaging core (conversation rules, sending, locked read model).
 
 ## Update rules
 For every status update, distinguish:
