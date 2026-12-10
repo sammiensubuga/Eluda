@@ -82,9 +82,12 @@ export async function grantPlanEntitlement(
 
     const existingEntitlement = await tx.planEntitlement.findUnique({
       where: { paymentId },
-      select: { id: true, paymentId: true, planCode: true, startsAt: true, endsAt: true },
+      select: { id: true, paymentId: true, userId: true, planCode: true, startsAt: true, endsAt: true },
     });
-    if (existingEntitlement) return entitlementResult(existingEntitlement);
+    if (existingEntitlement) {
+      if (existingEntitlement.userId !== userId) throw new EntitlementError("PAYMENT_USER_MISMATCH");
+      return entitlementResult(existingEntitlement);
+    }
 
     const payment = await tx.payment.findUnique({
       where: { id: paymentId },

@@ -30,7 +30,7 @@ describe.skipIf(!hasTestDatabase())("Plan entitlement integration", () => {
     const now = new Date("2026-01-10T12:00:00.000Z");
     expect(await getActivePlan(db, owner.id, now)).toBeNull();
 
-    await createEntitlement(owner.id, { startsAt: now, endsAt: new Date(now.getTime() + DAY_MS) });
+    await createEntitlement(owner.id, { startsAt: now, endsAt: new Date(now.getTime() + 1) });
     expect(await getActivePlan(db, owner.id, now)).toMatchObject({ planCode: "SPARK", startsAt: now });
     expect(await hasActivePlan(db, owner.id, now)).toBe(true);
 
@@ -118,6 +118,35 @@ describe.skipIf(!hasTestDatabase())("Plan entitlement integration", () => {
     const replay = await grantPlanEntitlement(db, { ...args, confirmedAt: new Date(args.confirmedAt.getTime() + DAY_MS) });
     expect(replay.id).toBe(first.id);
     expect(await db.planEntitlement.count({ where: { paymentId: payment.id } })).toBe(1);
+  });
+
+  it("rejects replaying an entitlement payment as another user", async () => {
+    const owner = await createUser({ gender: "FEMALE" });
+    const other = await createUser({ gender: "MALE" });
+    const payment = await createPayment(owner.id, { planCode: "SPARK" });
+    const confirmedAt = new Date("2026-01-10T12:00:00.000Z");
+    const ownerEntitlement = await grantPlanEntitlement(db, {
+      userId: owner.id, paymentId: payment.id, planCode: "SPARK", confirmedAt,
+    });
+
+    const replayError = await grantPlanEntitlement(db, {
+      userId: other.id, paymentId: payment.id, planCode: "SPARK", confirmedAt,
+    }).catch((error: unknown) => error);
+    expect(replayError).toBeInstanceOf(EntitlementError);
+    expect(replayError).toMatchObject({ code: "PAYMENT_USER_MISMATCH" });
+    expect(replayError).not.toMatchObject(ownerEntitlement);
+    expect(await db.planEntitlement.count({ where: { paymentId: payment.id } })).toBe(1);
+  });
+
+  it("rejects a grant for a user that does not exist", async () => {
+    const error = await grantPlanEntitlement(db, {
+      userId: "00000000-0000-0000-0000-000000000001",
+      paymentId: "00000000-0000-0000-0000-000000000002",
+      planCode: "SPARK",
+      confirmedAt: new Date("2026-01-10T12:00:00.000Z"),
+    }).catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(EntitlementError);
+    expect(error).toMatchObject({ code: "PAYMENT_USER_MISMATCH" });
   });
 
   it("rejects missing, mismatched, pending, wrong-plan and unowned payments", async () => {

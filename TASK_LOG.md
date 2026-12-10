@@ -534,3 +534,4 @@ This file records implementation work and its evidence. Keep entries concise and
 - **Implemented:** Added the immutable Plan catalogue and uncached database-backed entitlement functions; grants validate payment ownership, status and Plan code under a user-row lock. Added unit and real-Postgres integration coverage, and documented the entitlement rules.
 - **Tested:** See the BLD-024 task report for raw outputs. Local integration cases skip when `TEST_DATABASE_URL` is unset; CI exercises them against Postgres 16 after Sammie opens the PR.
 - **Known limitations:** Not wired to any route yet; the unlock-backlog transaction comes with BLD-027.
+- BLD-024b: replay by a different user now rejected; boundary and missing-user tests added.
