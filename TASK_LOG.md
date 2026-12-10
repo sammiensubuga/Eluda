@@ -500,18 +500,18 @@ This file records implementation work and its evidence. Keep entries concise and
 
 ## BLD-022 — Logo, icons and homepage fixes
 - **Date:** 2026-12-09
-- **Status:** In progress until checks pass and the owner checks the preview.
+- **Status:** Merged in PR #27 (merge commit `5cbbcd3`) on 2026-12-09; owner preview check passed.
 - **Scope:** Implement logo variant A, generate app icons and manifest, replace the homepage and auth wordmarks, fix the specified homepage text and contrast issues, and add noindex Terms and Privacy placeholders.
 - **Files changed:** `app/eluda-mark.tsx`, `app/brand-header.tsx`, `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `app/manifest.ts`, `app/page.tsx`, `app/auth-page.tsx`, `app/auth-forms.tsx`, `app/onboarding/onboarding-form.tsx`, `app/onboarding/page.tsx`, `app/verify-email-panel.tsx`, `app/terms/page.tsx`, `app/privacy/page.tsx`, `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/maskable-512.png`, `scripts/generate-icons.mjs`, `tests/brand-assets.test.ts`, `docs/UI_UX_SPEC.md`, `TASK_LOG.md`, `PROJECT_STATUS.md`, and deleted `eluda_logo.png`.
 - **Tests:** `node scripts/generate-icons.mjs` passed and emitted metadata for all four PNGs below; `npm run lint` passed with four existing warnings in untouched `lib/profile/publish-actions.ts` and none in changed files; `npm run typecheck` passed; `npm run check:client-env` passed; `npm test` passed (10 files, 220 tests); `npm run build` passed and emitted the routes below; `git diff --check` passed. `tests/brand-assets.test.ts` validates images, ICO entries, manifest, noindex pages, contrast, zero legacy muted colors under `app/`, and shared brand header usage.
 - **Built routes:** `/`, `/_not-found`, `/api/profile/photos`, `/apple-icon.png`, `/auth/confirm`, `/discover`, `/forgot-password`, `/icon.svg`, `/manifest.webmanifest`, `/onboarding`, `/privacy`, `/profile`, `/reset-password`, `/sign-in`, `/sign-up`, `/terms`.
 - **PNG metadata (Sharp):** `app/apple-icon.png` 180×180, `hasAlpha: false`; `public/icons/icon-192.png` 192×192, `hasAlpha: true`; `public/icons/icon-512.png` 512×512, `hasAlpha: true`; `public/icons/maskable-512.png` 512×512, `hasAlpha: false`.
-- **Known limitations:** Historical `eluda_logo.png` mentions remain in `TASK_LOG.md` only. The owner preview check is pending.
-- **Reviewer decision:** In progress until checks pass and the owner checks the preview.
+- **Known limitations:** Historical `eluda_logo.png` mentions remain in `TASK_LOG.md` only.
+- **Reviewer decision:** Merged in PR #27 (merge commit `5cbbcd3`) on 2026-12-09; owner preview check passed.
 
 ## BLD-022b — Auth/onboarding text and shared brand header
 - **Date:** 2026-12-09
-- **Status:** Implemented; required automated checks pass; owner screenshot review is pending.
+- **Status:** Merged in PR #27 (merge commit `5cbbcd3`) on 2026-12-09; owner preview check passed.
 - **Scope:** Replace the remaining legacy muted text color, raise helper text to 14px, add a shared top-left logo and wordmark header to home/auth/legal pages, and place the outlined Sign in action beside the home primary action.
 - **Files changed:** `app/brand-header.tsx`, `app/page.tsx`, `app/auth-page.tsx`, `app/terms/page.tsx`, `app/privacy/page.tsx`, `app/auth-forms.tsx`, `app/onboarding/onboarding-form.tsx`, `app/onboarding/page.tsx`, `app/verify-email-panel.tsx`, `tests/brand-assets.test.ts`, `docs/UI_UX_SPEC.md`, and `TASK_LOG.md`.
 - **Tests:** `npm run lint` passed with four existing warnings in untouched `lib/profile/publish-actions.ts` and no warnings in changed files; `npm run typecheck` passed; `npm run check:client-env` passed; `npm test` passed (10 files, 220 tests); `npm run build` passed for all expected routes; `git diff --check` passed; the app-wide legacy color scan and four-file `text-xs` scan returned no matches.
@@ -520,9 +520,17 @@ This file records implementation work and its evidence. Keep entries concise and
 
 ## BLD-023 — Local Postgres integration test harness
 - **Date:** 2026-12-10
-- **Status:** Implemented and pushed; CI result pending PR creation by Sammie; owner review pending.
+- **Status:** Merged in PR #28 (merge commit `5f27c28`) on 2026-12-10; CI passed.
 - **Planned:** Add an allowlisted throwaway local database guard, a fresh-schema migration harness and SQL factories; make CI run integration tests against Postgres 16; document local and CI behavior.
 - **Implemented:** Added safe URL and actual-database-name checks, one-time migration reset, factories, schema/RLS/privilege/constraint/factory/concurrency/Prisma integration tests, a missing-DB guard test, Vitest global setup and sequential file execution, the CI Postgres service, and the requested docs updates.
 - **Files changed:** `tests/helpers/test-db.ts`, `tests/helpers/factories.ts`, `tests/setup/global-setup.ts`, `tests/test-db-guard.test.ts`, `tests/integration/harness.test.ts`, `vitest.config.mjs`, `.github/workflows/ci.yml`, `docs/DATA_MODEL_AND_AUTHORIZATION.md`, `TASK_LOG.md`, and `PROJECT_STATUS.md`.
 - **Tested:** `REQUIRE_TEST_DB=1` with `TEST_DATABASE_URL` unset failed with the required message; `npm test` passed locally (11 files, 224 tests passed; 1 integration file and 6 integration cases skipped); `npm run lint` passed with four existing warnings in untouched `lib/profile/publish-actions.ts` and none in changed files; `npm run typecheck`, `npm run check:client-env`, and `npm run build` passed. `git diff --check` and the staged secret-pattern scan are recorded in the task report. The generated Prisma client imported successfully under Vitest.
-- **Known limitations:** The Builder has no local Postgres server, so real-database integration assertions were not run locally. The CI run starts after the PR is opened; Sammie will open it from the compare link, and CI evidence is pending.
+- **Known limitations:** The Builder has no local Postgres server, so real-database integration assertions were not run locally; CI passed against its Postgres 16 service.
+
+## BLD-024 — Plan catalogue and entitlement
+- **Date:** 2026-12-10
+- **Status:** Implemented; local unit tests and checks recorded below; real Postgres integration cases await the PR CI run.
+- **Planned:** Add server-side Plan catalogue, active-entitlement reads, and confirmed-payment entitlement grants with stacking, locking and idempotency.
+- **Implemented:** Added the immutable Plan catalogue and uncached database-backed entitlement functions; grants validate payment ownership, status and Plan code under a user-row lock. Added unit and real-Postgres integration coverage, and documented the entitlement rules.
+- **Tested:** See the BLD-024 task report for raw outputs. Local integration cases skip when `TEST_DATABASE_URL` is unset; CI exercises them against Postgres 16 after Sammie opens the PR.
+- **Known limitations:** Not wired to any route yet; the unlock-backlog transaction comes with BLD-027.
