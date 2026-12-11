@@ -1,7 +1,7 @@
 # ELUDA Project Status
 
 **Status:** Early build: documentation baseline reconciled, authentication and onboarding implemented
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-11
 **Working branch:** `feat/public-access-foundation`
 **Production branch:** `main`
 **Production URL:** https://eluda.vercel.app
@@ -47,7 +47,8 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 - BLD-021: profile screen redesign, photo options sheet and approved palette helpers are merged in PR #26 (merge commit `5fe7659`); the owner preview check passed.
 - BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are merged in PR #27 (merge commit `5cbbcd3`); the owner's preview check passed.
 - BLD-023: local Postgres integration test harness and required CI Postgres 16 service are merged in PR #28 (merge commit `5f27c28`); CI is green.
-- BLD-024: Plan catalogue and server-side active-entitlement and grant functions are implemented; unit tests run locally and real Postgres integration tests will run in CI after the PR opens.
+- BLD-024: Plan catalogue and entitlement functions merged in PR #29 (merge commit `0c7fe97`).
+- BLD-025a: conversation creation and participant-access rules implemented; integration tests await CI after the PR opens.
 - Next task: BLD-025, messaging core (conversation rules, sending, locked read model).
 
 ## Launch blockers (not blocking the MVP build)
@@ -99,7 +100,7 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-BLD-025: messaging core (conversation rules, sending, locked read model).
+BLD-025b: sending, 15/day preset cap, sequence allocation under row lock, unlock rows at insert, and locked read model.
 
 ## Update rules
 For every status update, distinguish:

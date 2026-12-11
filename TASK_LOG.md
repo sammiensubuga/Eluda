@@ -529,9 +529,17 @@ This file records implementation work and its evidence. Keep entries concise and
 
 ## BLD-024 — Plan catalogue and entitlement
 - **Date:** 2026-12-10
-- **Status:** Implemented; local unit tests and checks recorded below; real Postgres integration cases await the PR CI run.
+- **Status:** Merged in PR #29 (merge commit 0c7fe97) on 2026-12-10; CI passed
 - **Planned:** Add server-side Plan catalogue, active-entitlement reads, and confirmed-payment entitlement grants with stacking, locking and idempotency.
 - **Implemented:** Added the immutable Plan catalogue and uncached database-backed entitlement functions; grants validate payment ownership, status and Plan code under a user-row lock. Added unit and real-Postgres integration coverage, and documented the entitlement rules.
 - **Tested:** See the BLD-024 task report for raw outputs. Local integration cases skip when `TEST_DATABASE_URL` is unset; CI exercises them against Postgres 16 after Sammie opens the PR.
 - **Known limitations:** Not wired to any route yet; the unlock-backlog transaction comes with BLD-027.
 - BLD-024b: replay by a different user now rejected; boundary and missing-user tests added.
+
+## BLD-025a — Conversation creation and access rules
+- **Date:** 2026-12-11
+- **Status:** Implemented; checks and real-Postgres integration coverage recorded in the task report; CI evidence pending PR.
+- **Planned:** Add server-side conversation creation and participant-access rules for published profiles, blocks, deleted accounts, gender, hidden availability and closed conversations.
+- **Implemented:** Added ordered, idempotent conversation creation, block checks, fixed public errors with test/log-only reasons, participant lookup, a block factory and integration tests.
+- **Tested:** See the BLD-025a task report; local integration tests skip without `TEST_DATABASE_URL`, and CI runs them against Postgres 16.
+- **Known limitations:** Conversation checks and insertion are not one transaction; the message send path must recheck blocks in BLD-025b.
