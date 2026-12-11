@@ -56,6 +56,16 @@ export async function createConversation(userIdA: string, userIdB: string) {
   return conversation;
 }
 
+export async function createBlock(blockerId: string, blockedId: string) {
+  const { rows: [block] } = await getTestPool().query(
+    `INSERT INTO blocks (blocker_id, blocked_id)
+     VALUES ($1, $2)
+     RETURNING blocker_id, blocked_id`,
+    [blockerId, blockedId],
+  );
+  return block;
+}
+
 export async function createPayment(
   userId: string | null,
   { planCode = "SPARK", amountUgx = 5000, status = "SUCCEEDED" }: {
