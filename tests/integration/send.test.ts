@@ -7,7 +7,6 @@ import { createTestPrisma } from "../helpers/test-prisma";
 vi.mock("server-only", () => ({}));
 
 const NOW = new Date("2026-12-10T12:00:00.000Z");
-const LATER = new Date("2026-12-10T13:00:00.000Z");
 const DAY = 24 * 60 * 60 * 1000;
 
 describe.skipIf(!hasTestDatabase())("Message sending integration", () => {

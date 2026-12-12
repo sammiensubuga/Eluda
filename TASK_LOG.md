@@ -546,9 +546,17 @@ This file records implementation work and its evidence. Keep entries concise and
 
 ## BLD-025b — Message sending
 - **Date:** 2026-12-11
-- **Status:** Implemented; local checks recorded below; Postgres integration evidence pending PR CI.
+- **Status:** Merged in PR #31 (merge commit 2756d60) on 2026-12-12; CI passed.
 - **Planned:** Add the preset catalogue, server-side message send authorization, Kampala-day preset cap, gap-free sequence allocation, and message arrival unlock rows.
 - **Implemented:** Added the immutable preset catalogue and Kampala day helper; message sending locks the conversation to allocate `seq`, rechecks participants, deletion, gender and blocks, enforces Plan and kind rules, atomically caps presets at 15 per Kampala day, writes custom content only for CUSTOM messages, and creates arrival unlock rows in the same transaction.
 - **Tested:** `tests/messaging-presets.test.ts` covers catalogue parity with Appendix A, lookup/filter behavior, Kampala date boundaries and the source cache scan. `tests/integration/send.test.ts` covers sends, authorization, cap rollback and concurrency, Plans, body limits and the Plan-activation row-lock race. Local integration tests skip without `TEST_DATABASE_URL`; CI must run them against Postgres 16.
 - **Known limitations:** No locked read model yet; sending is not wired to a route. The composer and read model are deferred to BLD-025c and the route task.
 - BLD-025b2: runtime input validation added before the transaction; tests added.
+
+## BLD-025c — Conversation thread read model
+- **Date:** 2026-12-12
+- **Status:** Implemented; local checks and real-Postgres integration coverage recorded below; CI evidence pending PR.
+- **Planned:** Add a server-only read model for one conversation thread that enforces participant, block, deletion and unlock authorization without returning locked content.
+- **Implemented:** Added parameterized conversation authorization, pagination and unlock catch-up windows, SQL-level content masking for unread rows, safe locked DTOs, Plan expiry metadata, and integration coverage.
+- **Tested:** `tests/integration/read.test.ts` covers owner/recipient reads, locked content shape and leakage, persistent unlocks, Plan arrival unlocks, null authorization outcomes, pagination, catch-up and Plan expiry metadata. Local integration tests skip without `TEST_DATABASE_URL`; CI must run them against Postgres 16.
+- **Known limitations:** Not wired to a route; no conversation list read model yet (BLD-025d).

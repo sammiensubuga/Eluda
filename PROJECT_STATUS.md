@@ -1,7 +1,7 @@
 # ELUDA Project Status
 
 **Status:** Early build: documentation baseline reconciled, authentication and onboarding implemented
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-12
 **Working branch:** `feat/public-access-foundation`
 **Production branch:** `main`
 **Production URL:** https://eluda.vercel.app
@@ -49,8 +49,9 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 - BLD-023: local Postgres integration test harness and required CI Postgres 16 service are merged in PR #28 (merge commit `5f27c28`); CI is green.
 - BLD-024: Plan catalogue and entitlement functions merged in PR #29 (merge commit `0c7fe97`).
 - BLD-025a: merged in PR #30 (merge commit `f3afec6`) on 2026-12-11.
-- BLD-025b: message sending and arrival unlock rules implemented; real-Postgres integration tests await CI after the PR opens.
-- Next task: BLD-025c, the locked read model.
+- BLD-025b: merged in PR #31 (merge commit `2756d60`) on 2026-12-12.
+- BLD-025c: conversation thread read model implemented; real-Postgres integration tests await CI after the PR opens.
+- Next task: BLD-025d, conversation list read model, then BLD-026, message routes plus bypass tests.
 
 ## Launch blockers (not blocking the MVP build)
 1. Verification for women before they can message men (method and provider open). The main abuse risk is fake-female accounts messaging men to drive paid unlocks; gender immutability does not address it.
@@ -101,7 +102,7 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-BLD-025c: the locked read model.
+BLD-025d: the conversation list read model, then BLD-026: message routes plus bypass tests.
 
 ## Update rules
 For every status update, distinguish:
