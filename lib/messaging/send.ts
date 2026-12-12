@@ -50,9 +50,16 @@ export async function sendMessage(
   db: PrismaClient,
   input: { senderId: string; conversationId: string; kind: "PRESET" | "CUSTOM"; presetKey?: string; body?: string; now?: Date },
 ): Promise<SentMessage> {
+  if (typeof input.conversationId !== "string") throw new SendError("UNAVAILABLE");
+  if (typeof input.senderId !== "string") throw new SendError("INVALID_INPUT");
   const senderId = input.senderId.toLowerCase();
   const conversationId = input.conversationId.toLowerCase();
   if (!UUID_PATTERN.test(conversationId)) throw new SendError("UNAVAILABLE");
+  if ((input.kind !== "PRESET" && input.kind !== "CUSTOM")
+    || (input.body !== undefined && typeof input.body !== "string")
+    || (input.presetKey !== undefined && typeof input.presetKey !== "string")) {
+    throw new SendError("INVALID_INPUT");
+  }
   const now = input.now ?? new Date();
 
   return db.$transaction(async (tx) => {

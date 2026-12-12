@@ -173,6 +173,22 @@ describe.skipIf(!hasTestDatabase())("Message sending integration", () => {
     expect(await db.icebreakerDailyCount.findUniqueOrThrow({ where: { userId_day: { userId: man.id, day: new Date("2026-12-10T00:00:00.000Z") } } })).toMatchObject({ count: 2 });
   });
 
+  it("rejects malformed runtime inputs before opening a transaction", async () => {
+    const { man, woman, row } = await conversation();
+    const malformed = [
+      sendMessage(db, { senderId: man.id, conversationId: row.id, kind: "OTHER" } as never),
+      sendMessage(db, { senderId: man.id, conversationId: row.id, kind: undefined } as never),
+      sendMessage(db, { senderId: woman.id, conversationId: row.id, kind: "CUSTOM", body: 123 } as never),
+      sendMessage(db, { senderId: man.id, conversationId: row.id, kind: "PRESET", presetKey: 42 } as never),
+      sendMessage(db, { senderId: woman.id, conversationId: row.id, kind: "CUSTOM", body: null } as never),
+    ];
+    for (const attempt of malformed) await expectSendError(attempt, "INVALID_INPUT");
+    await expectSendError(sendMessage(db, { senderId: man.id, conversationId: 123, kind: "PRESET", presetKey: "ANY_01" } as never), "UNAVAILABLE");
+    expect(await db.message.count()).toBe(0);
+    expect((await db.conversation.findUniqueOrThrow({ where: { id: row.id } })).lastSeq).toBe(0);
+    expect(await db.icebreakerDailyCount.count()).toBe(0);
+  });
+
   it("validates custom body code points, trims edges and preserves phone numbers", async () => {
     const { man, woman, row } = await conversation();
     for (const body of ["", "  ", "x".repeat(1001)]) {
