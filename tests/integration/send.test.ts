@@ -154,7 +154,7 @@ describe.skipIf(!hasTestDatabase())("Message sending integration", () => {
     await createEntitlement(second.man.id, { startsAt: new Date(NOW.getTime() - DAY), endsAt: new Date(NOW.getTime() + DAY) });
     const unlocked = await sendMessage(db, { senderId: second.man.id, conversationId: second.row.id, kind: "CUSTOM", body: "plan resumed", now: NOW });
     expect(unlocked.unlockReason).toBe("NOT_REQUIRED");
-    await expectSendError(sendMessage(db, { senderId: second.man.id, conversationId: second.row.id, kind: "CUSTOM", body: "expired again", now: LATER }), "LOCKED_NO_PLAN");
+    await expectSendError(sendMessage(db, { senderId: second.man.id, conversationId: second.row.id, kind: "CUSTOM", body: "expired again", now: new Date(NOW.getTime() + 2 * DAY) }), "LOCKED_NO_PLAN");
   });
 
   it("validates preset shape, keys and recipient intent without consuming seq or cap", async () => {
