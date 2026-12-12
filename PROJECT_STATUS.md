@@ -48,8 +48,9 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 - BLD-022: logo variant A, app icons and manifest, homepage fixes and noindex Terms/Privacy placeholders are merged in PR #27 (merge commit `5cbbcd3`); the owner's preview check passed.
 - BLD-023: local Postgres integration test harness and required CI Postgres 16 service are merged in PR #28 (merge commit `5f27c28`); CI is green.
 - BLD-024: Plan catalogue and entitlement functions merged in PR #29 (merge commit `0c7fe97`).
-- BLD-025a: conversation creation and participant-access rules implemented; integration tests await CI after the PR opens.
-- Next task: BLD-025, messaging core (conversation rules, sending, locked read model).
+- BLD-025a: merged in PR #30 (merge commit `f3afec6`) on 2026-12-11.
+- BLD-025b: message sending and arrival unlock rules implemented; real-Postgres integration tests await CI after the PR opens.
+- Next task: BLD-025c, the locked read model.
 
 ## Launch blockers (not blocking the MVP build)
 1. Verification for women before they can message men (method and provider open). The main abuse risk is fake-female accounts messaging men to drive paid unlocks; gender immutability does not address it.
@@ -100,7 +101,7 @@ ELUDA is a Next.js application at the repository root. The 15-table data model i
 5. Implement approved tasks in small changes and update this document with evidence.
 
 ## Next task
-BLD-025b: sending, 15/day preset cap, sequence allocation under row lock, unlock rows at insert, and locked read model.
+BLD-025c: the locked read model.
 
 ## Update rules
 For every status update, distinguish:

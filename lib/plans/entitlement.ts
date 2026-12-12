@@ -31,7 +31,7 @@ export class EntitlementError extends Error {
   }
 }
 
-export async function getActivePlan(db: PrismaClient, userId: string, now: Date): Promise<ActivePlan | null> {
+export async function getActivePlan(db: Pick<PrismaClient, "planEntitlement">, userId: string, now: Date): Promise<ActivePlan | null> {
   return db.planEntitlement.findFirst({
     where: {
       userId,
@@ -43,7 +43,7 @@ export async function getActivePlan(db: PrismaClient, userId: string, now: Date)
   });
 }
 
-export async function hasActivePlan(db: PrismaClient, userId: string, now: Date): Promise<boolean> {
+export async function hasActivePlan(db: Pick<PrismaClient, "planEntitlement">, userId: string, now: Date): Promise<boolean> {
   return (await getActivePlan(db, userId, now)) !== null;
 }
 

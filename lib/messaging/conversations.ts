@@ -27,7 +27,7 @@ export class ConversationError extends Error {
   }
 }
 
-export async function isBlockedEitherWay(db: PrismaClient, userIdA: string, userIdB: string): Promise<boolean> {
+export async function isBlockedEitherWay(db: Pick<PrismaClient, "block">, userIdA: string, userIdB: string): Promise<boolean> {
   const block = await db.block.findFirst({
     where: { OR: [{ blockerId: userIdA, blockedId: userIdB }, { blockerId: userIdB, blockedId: userIdA }] },
     select: { blockerId: true },

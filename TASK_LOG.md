@@ -538,8 +538,17 @@ This file records implementation work and its evidence. Keep entries concise and
 
 ## BLD-025a — Conversation creation and access rules
 - **Date:** 2026-12-11
-- **Status:** Implemented; checks and real-Postgres integration coverage recorded in the task report; CI evidence pending PR.
+- **Status:** Merged in PR #30 (merge commit f3afec6) on 2026-12-11; CI passed.
 - **Planned:** Add server-side conversation creation and participant-access rules for published profiles, blocks, deleted accounts, gender, hidden availability and closed conversations.
 - **Implemented:** Added ordered, idempotent conversation creation, block checks, fixed public errors with test/log-only reasons, participant lookup, a block factory and integration tests.
 - **Tested:** See the BLD-025a task report; local integration tests skip without `TEST_DATABASE_URL`, and CI runs them against Postgres 16.
 - **Known limitations:** Conversation checks and insertion are not one transaction; the message send path must recheck blocks in BLD-025b.
+
+## BLD-025b — Message sending
+- **Date:** 2026-12-11
+- **Status:** Implemented; local checks recorded below; Postgres integration evidence pending PR CI.
+- **Planned:** Add the preset catalogue, server-side message send authorization, Kampala-day preset cap, gap-free sequence allocation, and message arrival unlock rows.
+- **Implemented:** Added the immutable preset catalogue and Kampala day helper; message sending locks the conversation to allocate `seq`, rechecks participants, deletion, gender and blocks, enforces Plan and kind rules, atomically caps presets at 15 per Kampala day, writes custom content only for CUSTOM messages, and creates arrival unlock rows in the same transaction.
+- **Tested:** `tests/messaging-presets.test.ts` covers catalogue parity with Appendix A, lookup/filter behavior, Kampala date boundaries and the source cache scan. `tests/integration/send.test.ts` covers sends, authorization, cap rollback and concurrency, Plans, body limits and the Plan-activation row-lock race. Local integration tests skip without `TEST_DATABASE_URL`; CI must run them against Postgres 16.
+- **Known limitations:** No locked read model yet; sending is not wired to a route. The composer and read model are deferred to BLD-025c and the route task.
+- BLD-025b2: runtime input validation added before the transaction; tests added.
